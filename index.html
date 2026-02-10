@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Promise Day</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #000000, #0a1020);
+      color: #cfd8ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .intro {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background-color: #5a1a1a;
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(90, 26, 26, 0.4);
+    }
+
+    .promises {
+      margin-top: 40px;
+    }
+
+    .promise-line {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .promise-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .divider {
+      margin: 30px auto 20px;
+      width: 40px;
+      height: 1px;
+      background-color: #5a1a1a;
+      opacity: 0.7;
+    }
+
+    .final-line {
+      opacity: 0;
+      transition: opacity 2s ease;
+      font-size: 0.95rem;
+      color: #b08a8a;
+      line-height: 1.6;
+    }
+
+    .final-line.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="intro" id="introText">
+      I know petten trust verathila.<br>
+      And I never want to rush your heart but i have to...
+    </div>
+
+    <button id="trustBtn">Do you trust me?</button>
+
+    <div class="promises" id="promises"></div>
+
+    <div class="final-line" id="finalLine">
+      Ith promise dayk vendi mtrm olath ala vavu.<br>
+      This is something that I will keep in my heart forever and TAKE YOUR TIME MY JAANU.
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="song">
+    <source src="wishes.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const button = document.getElementById("trustBtn");
+    const promisesContainer = document.getElementById("promises");
+    const finalLine = document.getElementById("finalLine");
+    const song = document.getElementById("song");
+
+    const promises = [
+      "I promise I won't DISRESPECT you edo and the words I told you in the past it's affecting you and will affect you, also it's hurting me too so edo I assure you that you won't face something like that in the future.",
+      "I promise that edo i won't give you more trauma.",
+      "I promise that I won't make you grow or change from the pain I cause and I won't make you feel miserable because I wish to see you change , grow , happy , sad everything but not with pain I cause which I won't anymore.",
+      "I promise I will be a better man to you enta Kannamma.",
+      "I promise you will sleep better because I will make you feel that you can rely on me at your worst rather than not talking and thinking sleep will fix it.",
+      "I promise that you will feel the space you have with me so that you can open up with anything that's on your mind.",
+      "I promise that with everything I possess in my emotional and physical capacity njn krithun enod ola trust kalayathila.",
+      "I promise that even if everything takes time I am sure that nothing will be fixed but you won't face anything in your life ahead and the past will be with us like a lesson we learn and never repeat.",
+      "I promise that I won't repeat my mistakes , I will keep my promises and at the end of the day a happy wife = a happy life."
+    ];
+
+    button.addEventListener("click", () => {
+      button.style.display = "none";
+      document.getElementById("introText").style.display = "none";
+
+      // Play song from beginning
+      song.currentTime = 0;
+      song.volume = 0.8;
+      song.play();
+
+      let delay = 1500;
+
+      promises.forEach((text) => {
+        const line = document.createElement("div");
+        line.className = "promise-line";
+        line.innerText = text;
+        promisesContainer.appendChild(line);
+
+        setTimeout(() => {
+          line.classList.add("show");
+        }, delay);
+
+        delay += 4000;
+      });
+
+      setTimeout(() => {
+        const divider = document.createElement("div");
+        divider.className = "divider";
+        promisesContainer.appendChild(divider);
+      }, delay - 1500);
+
+      setTimeout(() => {
+        song.volume = 0.6;
+        finalLine.classList.add("show");
+      }, delay + 1000);
+    });
+  </script>
+
+</body>
+</html>
